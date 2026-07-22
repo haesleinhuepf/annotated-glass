@@ -23,7 +23,7 @@ Images are retaken every 5 seconds.
 |---|---|
 | Python ≥ 3.8 | Tested on 3.10+ |
 | [Ollama](https://ollama.ai/download) | Must be running locally |
-| A vision model in Ollama | e.g. `llava`, `llava:13b`, `moondream` |
+| A vision model in Ollama | e.g. `gemma4:e4b`, `llava:13b`, `moondream` |
 | A webcam / built-in camera | OpenCV device index 0 by default |
 
 ## Installation

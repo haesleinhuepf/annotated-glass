@@ -72,7 +72,7 @@ class AnnotatedGlassApp:
     root:
         The tkinter ``Tk`` root window.
     model:
-        Ollama model name (e.g. ``"llava"``).
+        Ollama model name (e.g. ``"qwen3-vl:8b"``).
     base_url:
         Base URL of the Ollama OpenAI-compatible endpoint.
     camera_index:
@@ -85,7 +85,7 @@ class AnnotatedGlassApp:
         self,
         root: tk.Tk,
         *,
-        model: str = "llava",
+        model: str = "qwen3-vl:8b",
         base_url: str = "http://localhost:11434/v1",
         camera_index: int = 0,
         interval: float = 5.0,
@@ -246,7 +246,10 @@ class AnnotatedGlassApp:
             ],
         )
 
+        print(f"VLM response: {response}")
+
         content = response.choices[0].message.content or ""
+        print(f"VLM content: {content}")
         data = extract_json(content)
         return data.get("objects", [])
 
@@ -298,9 +301,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--model", "-m",
-        default="llava",
+        default="qwen3-vl:8b",
         metavar="MODEL",
-        help="Ollama model name to use (default: llava)",
+        help="Ollama model name to use (default: qwen3-vl:8b)",
     )
     parser.add_argument(
         "--base-url", "-u",
@@ -311,9 +314,9 @@ def main() -> None:
     parser.add_argument(
         "--camera", "-c",
         type=int,
-        default=0,
+        default=1,
         metavar="INDEX",
-        help="OpenCV camera device index (default: 0)",
+        help="OpenCV camera device index (default: 1)",
     )
     parser.add_argument(
         "--interval", "-i",
